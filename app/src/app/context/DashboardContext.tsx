@@ -43,6 +43,9 @@ type SystemStatus = {
   ip: string;
   disks: { mount: string; total: number; used: number; free: number }[];
   lastUpdated: number;
+  cpuTemp?: number | null;
+  netType?: string;
+  netSpeed?: string;
 };
 
 type SystemContextValue = {
