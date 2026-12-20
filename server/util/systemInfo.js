@@ -1,6 +1,13 @@
 const si = require("systeminformation");
 
 async function getSystemStats() {
+  let cpuBrand;
+  let cpuCores;
+  let cpuThreads;
+  let cpuSpeed;
+  let cpuTemp;
+  let netRx;
+  let netTx;
   let cpuLoad;
   let memTotal;
   let memAvailable;
@@ -23,6 +30,9 @@ async function getSystemStats() {
     cpuThreads = cpuInfo.cores;
     cpuSpeed = cpuInfo.speed;
 
+    const cpuTemperature = await si.cpuTemperature();
+    cpuTemp = cpuTemperature.main;
+
     // Memory
     const memory = await si.mem();
     memTotal = memory.total;
@@ -32,6 +42,11 @@ async function getSystemStats() {
     const host = await si.osInfo();
     hostname = process.env.SERVER_NAME ?? host.hostname;
     ip = process.env.SERVER_IP;
+
+    // Network
+    const netStats = await si.networkStats();
+    netRx = netStats[0].rx_sec;
+    netTx = netStats[0].tx_sec;
 
     // Disks
     const disksData = await si.fsSize();
@@ -50,6 +65,7 @@ async function getSystemStats() {
       cpuCores: cpuCores,
       cpuThreads: cpuThreads,
       cpuSpeed: cpuSpeed,
+      cpuTemp: cpuTemp,
       memTotal: memTotal,
       memAvailable: memAvailable,
       memUsed: memTotal - memAvailable,
@@ -57,6 +73,8 @@ async function getSystemStats() {
       ip: ip,
       uptime: si.time().uptime,
       disks: disks,
+      netRx: netRx,
+      netTx: netTx,
     };
   } catch (err) {
     console.error(err);
