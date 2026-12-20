@@ -22,7 +22,7 @@ export default function SystemCardSingle({
       </View>
       <View style={styles.textView}>
         <CustomText muted >{name}</CustomText>
-        <CustomText>{value}</CustomText>
+        <CustomText mono bold>{value}</CustomText>
       </View>
     </View>
   );
