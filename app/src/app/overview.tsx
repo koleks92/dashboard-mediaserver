@@ -8,6 +8,8 @@ import TitleBar from "./components/UI/TitleBar";
 import * as Device from "expo-device";
 import SquareCards from "./components/overview/SquareCards";
 import { sizes } from "./constants/sizes";
+import TitleCard from "./components/UI/TitleCard";
+import SystemCards from "./components/overview/SystemCards";
 
 export default function Overview() {
   const { loading, error, onRefreshHandler, systemStatus, serverStatus } =
@@ -15,7 +17,6 @@ export default function Overview() {
 
   // Greeting
   const greeting = "Hello, " + Device.deviceName;
-
 
   if (loading || !systemStatus || !serverStatus) {
     return (
@@ -43,8 +44,12 @@ export default function Overview() {
       />
       <TitleBar title="OVERVIEW" titleBig={greeting} />
       <View style={styles.squareCards}>
-        <SquareCards type="cpu"/>
+        <SquareCards type="cpu" />
         <SquareCards type="mem" />
+      </View>
+      <View style={styles.wideCards}>
+        <TitleCard>System</TitleCard>
+        <SystemCards />
       </View>
     </ScreenView>
   );
@@ -59,4 +64,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: sizes.gap,
   },
+  wideCards: {
+    marginTop: 16,
+    gap: sizes.gapSmall
+  }
 });
