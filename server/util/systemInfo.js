@@ -6,8 +6,8 @@ async function getSystemStats() {
   let cpuThreads;
   let cpuSpeed;
   let cpuTemp;
-  let netRx;
-  let netTx;
+  let netType;
+  let netSpeed;
   let cpuLoad;
   let memTotal;
   let memAvailable;
@@ -43,10 +43,8 @@ async function getSystemStats() {
     hostname = process.env.SERVER_NAME ?? host.hostname;
     ip = process.env.SERVER_IP;
 
-    // Network
-    const netStats = await si.networkStats();
-    netRx = netStats[0].rx_sec;
-    netTx = netStats[0].tx_sec;
+    netType = process.env.SERVER_NET_TYPE;
+    netSpeed = process.env.SERVER_NET_SPEED;
 
     // Disks
     const disksData = await si.fsSize();
@@ -73,8 +71,8 @@ async function getSystemStats() {
       ip: ip,
       uptime: si.time().uptime,
       disks: disks,
-      netRx: netRx,
-      netTx: netTx,
+      netType: netType,
+      netSpeed: netSpeed,
     };
   } catch (err) {
     console.error(err);
