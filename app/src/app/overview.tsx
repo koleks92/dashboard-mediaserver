@@ -10,6 +10,7 @@ import SquareCards from "./components/overview/SquareCards";
 import { sizes } from "./constants/sizes";
 import TitleCard from "./components/UI/TitleCard";
 import SystemCards from "./components/overview/SystemCards";
+import StorageCards from "./components/overview/StorageCards";
 
 export default function Overview() {
   const { loading, error, onRefreshHandler, systemStatus, serverStatus } =
@@ -51,6 +52,10 @@ export default function Overview() {
         <TitleCard>System</TitleCard>
         <SystemCards />
       </View>
+      <View style={styles.wideCards}>
+        <TitleCard>Storage</TitleCard>
+        <StorageCards />
+      </View>
     </ScreenView>
   );
 }
@@ -66,6 +71,6 @@ const styles = StyleSheet.create({
   },
   wideCards: {
     marginTop: 16,
-    gap: sizes.gapSmall
-  }
+    gap: sizes.gapSmall,
+  },
 });
